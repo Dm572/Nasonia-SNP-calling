@@ -1,0 +1,91 @@
+configfile: "config.yaml"
+
+wildcard_constraints:
+    sample="[A-Za-z0-9]+"
+
+rule all:
+	input:
+            'genome/Nasonia_reference_genome.fa',
+            expand('alignment/{sample}_sorted.bam.bai', sample=config["samples"]),
+            expand('alignment/{sample}.dedup.bam.bai', sample=config["samples"])
+
+
+rule genome_prep:
+    input:
+	"genome/Nasonia_reference_genome.fa" ##Make genome directory for placing this folder
+    output:
+	"genome/Nasonia_reference_genome.fa.sa"
+    shell:
+	"""
+	bwa index {input}
+        """
+
+rule alignment:
+    input:
+	read1="trimmed_genomeSeq/{sample}_trim_1.fq.gz", ##Make trimmed_genomeSeq folder as well - move all .fq.gz files into this
+        read2="trimmed_genomeSeq/{sample}_trim_2.fq.gz",
+        genome_dir="genome/Nasonia_reference_genome.fa",
+        genome="genome/Nasonia_reference_genome.fa.sa" # needed so the above has run
+    output:
+	"alignment/{sample}.bam"
+    params:
+	rg=r"@RG\tID:{sample}\tSM:{sample}"
+    shell:
+	"""
+	bwa mem -R '{params.rg}' -t 20 {input.genome_dir} {input.read1} {input.read2} \
+        | samtools view -Sb - > {output}
+        """
+
+# module load bamtools/2.5.2-yu65qvv
+# bamtools stats -in *bam
+
+rule sort_bams:
+    input:
+	"alignment/{sample}.bam"
+    output:
+	"alignment/{sample}_sorted.bam"
+    shell:
+	"""
+	samtools sort {input} > {output}
+        """
+
+rule index_bams:
+    input:
+	"alignment/{sample}_sorted.bam"
+    output:
+	"alignment/{sample}_sorted.bam.bai"
+    shell:
+	"""
+	samtools index {input}
+        """
+
+rule rm_duplicates:
+    input:
+	bam="alignment/{sample}_sorted.bam",
+        index="alignment/{sample}_sorted.bam.bai"
+    output:
+	bam="alignment/{sample}.dedup.bam",
+        metrics="alignment/{sample}.metrics.txt"
+    shell:
+	"""
+	picard \
+        MarkDuplicates \
+        I={input.bam} \
+        O={output.bam} \
+        M={output.metrics} \
+        REMOVE_DUPLICATES=true \
+        VALIDATION_STRINGENCY=LENIENT
+        """
+
+rule index_dedup_bams:
+    input:
+	"alignment/{sample}.dedup.bam"
+    output:
+	"alignment/{sample}.dedup.bam.bai"
+    shell:
+	"""
+	samtools index {input}
+        """
+
+# Run this last command manually once the above has finished
+# ls alignment/*.dedup.bam > bam.list
