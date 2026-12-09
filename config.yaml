@@ -1,0 +1,134 @@
+samples:
+  "04":
+    R1: 04_trim_1.fq.gz
+    R2: 04_trim_2.fq.gz
+
+  "06":
+    R1: 06_trim_1.fq.gz
+    R2: 06_trim_2.fq.gz
+
+  "08":
+    R1: 08_trim_1.fq.gz
+    R2: 08_trim_2.fq.gz
+
+  "102":
+    R1: 102_trim_1.fq.gz
+    R2: 102_trim_2.fq.gz
+
+  "11":
+    R1: 11_trim_1.fq.gz
+    R2: 11_trim_2.fq.gz
+
+  "12":
+    R1: 12_trim_1.fq.gz
+    R2: 12_trim_2.fq.gz
+
+  "18":
+    R1: 18_trim_1.fq.gz
+    R2: 18_trim_2.fq.gz
+
+  "29":
+    R1: 29_trim_1.fq.gz
+    R2: 29_trim_2.fq.gz
+
+  "31":
+    R1: 31_trim_1.fq.gz
+    R2: 31_trim_2.fq.gz
+
+  "33":
+    R1: 33_trim_1.fq.gz
+    R2: 33_trim_2.fq.gz
+
+  "37":
+    R1: 37_trim_1.fq.gz
+    R2: 37_trim_2.fq.gz
+
+  "38":
+    R1: 38_trim_1.fq.gz
+    R2: 38_trim_2.fq.gz
+
+  "41":
+    R1: 41_trim_1.fq.gz
+    R2: 41_trim_2.fq.gz
+
+  "42":
+    R1: 42_trim_1.fq.gz
+    R2: 42_trim_2.fq.gz
+
+  "44":
+    R1: 44_trim_1.fq.gz
+    R2: 44_trim_2.fq.gz
+
+  "50":
+    R1: 50_trim_1.fq.gz
+    R2: 50_trim_2.fq.gz
+
+  "51":
+    R1: 51_trim_1.fq.gz
+    R2: 51_trim_2.fq.gz
+
+  "59":
+    R1: 59_trim_1.fq.gz
+    R2: 59_trim_2.fq.gz
+
+  "62":
+    R1: 62_trim_1.fq.gz
+    R2: 62_trim_2.fq.gz
+
+  "69":
+    R1: 69_trim_1.fq.gz
+    R2: 69_trim_2.fq.gz
+
+  "71":
+    R1: 71_trim_1.fq.gz
+    R2: 71_trim_2.fq.gz
+
+  "73":
+    R1: 73_trim_1.fq.gz
+    R2: 73_trim_2.fq.gz
+
+  "76":
+    R1: 76_trim_1.fq.gz
+    R2: 76_trim_2.fq.gz
+
+  "78":
+    R1: 78_trim_1.fq.gz
+    R2: 78_trim_2.fq.gz
+
+  "81":
+    R1: 81_trim_1.fq.gz
+    R2: 81_trim_2.fq.gz
+
+  "82":
+    R1: 82_trim_1.fq.gz
+    R2: 82_trim_2.fq.gz
+
+  "85":
+    R1: 85_trim_1.fq.gz
+    R2: 85_trim_2.fq.gz
+
+  "88":
+    R1: 88_trim_1.fq.gz
+    R2: 88_trim_2.fq.gz
+
+  "89":
+    R1: 89_trim_1.fq.gz
+    R2: 89_trim_2.fq.gz
+
+  "90":
+    R1: 90_trim_1.fq.gz
+    R2: 90_trim_2.fq.gz
+
+  "92":
+    R1: 92_trim_1.fq.gz
+    R2: 92_trim_2.fq.gz
+
+  "97":
+    R1: 97_trim_1.fq.gz
+    R2: 97_trim_2.fq.gz
+
+  "lab":
+    R1: lab_trim_1.fq.gz
+    R2: lab_trim_2.fq.gz
+
+
