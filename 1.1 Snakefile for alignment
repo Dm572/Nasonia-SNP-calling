@@ -1,20 +1,18 @@
-configfile: "config.yaml"
 
-wildcard_constraints:
-    sample="[A-Za-z0-9]+"
+configfile: "config.yaml"
 
 rule all:
 	input:
-            'genome/Nasonia_reference_genome.fa',
+            'genome/New_Nasonia_reference_genome.fa',
             expand('alignment/{sample}_sorted.bam.bai', sample=config["samples"]),
             expand('alignment/{sample}.dedup.bam.bai', sample=config["samples"])
 
 
 rule genome_prep:
     input:
-	"genome/Nasonia_reference_genome.fa" ##Make genome directory for placing this folder
+	"genome/New_Nasonia_reference_genome.fa" ##Make genome directory for placing this folder
     output:
-	"genome/Nasonia_reference_genome.fa.sa"
+	"genome/New_Nasonia_reference_genome.fa.sa"
     shell:
 	"""
 	bwa index {input}
@@ -24,8 +22,8 @@ rule alignment:
     input:
 	read1="trimmed_genomeSeq/{sample}_trim_1.fq.gz", ##Make trimmed_genomeSeq folder as well - move all .fq.gz files into this
         read2="trimmed_genomeSeq/{sample}_trim_2.fq.gz",
-        genome_dir="genome/Nasonia_reference_genome.fa",
-        genome="genome/Nasonia_reference_genome.fa.sa" # needed so the above has run
+        genome_dir="genome/New_Nasonia_reference_genome.fa",
+        genome="genome/New_Nasonia_reference_genome.fa.sa" # needed so the above has run
     output:
 	"alignment/{sample}.bam"
     params:
@@ -89,3 +87,4 @@ rule index_dedup_bams:
 
 # Run this last command manually once the above has finished
 # ls alignment/*.dedup.bam > bam.list
+
